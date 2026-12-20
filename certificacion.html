@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Logros - Kleiver Moreno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a4a75;
+            --accent-blue: #2980b9;
+            --bg-dark: #121212;
+        }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .repo-container { margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .header-section { border-bottom: 2px solid var(--primary-blue); margin-bottom: 25px; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .git-btn { background-color: #24292e; color: white; text-decoration: none; padding: 8px 15px; border-radius: 5px; font-size: 0.9rem; }
+        .git-btn:hover { background-color: #444; color: white; }
+        .thumb-box { cursor: pointer; border: 2px solid transparent; transition: all 0.2s; border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .thumb-box:hover { transform: scale(1.05); border-color: var(--accent-blue); }
+        .thumb-box.active-thumb { border-color: var(--primary-blue); box-shadow: 0 0 8px rgba(26,74,117,0.5); }
+        .thumb-box img { width: 100%; height: 60px; object-fit: cover; }
+        .viewer-container { background: var(--bg-dark); border-radius: 8px; padding: 20px; min-height: 500px; display: flex; align-items: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+        .carousel-item img { max-height: 70vh; object-fit: contain; margin: auto; }
+        .accordion-body { max-height: 300px; overflow-y: auto; }
+        .accordion-button:not(.collapsed) { background-color: #e7f1ff; color: var(--primary-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="repo-container p-0 px-4 pt-3">
+        <div class="header-section">
+            <h2 class="m-0"><i class="fas fa-award me-2"></i>Logros y Certificaciones</h2>
+            <div>
+                <a href="index.html" class="btn btn-outline-primary btn-sm me-2"><i class="fas fa-cog me-1"></i>Curriculo</a>
+                <a href="https://github.com/TU_USUARIO/CERTIFICADOS" target="_blank" class="git-btn">
+                    <i class="fab fa-github me-2"></i>Ver Repositorio
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4 pb-5 mt-3">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="accordion" id="accordionLogros"></div>
+            </div>
+            <div class="col-md-9">
+                <div class="viewer-container">
+                    <div id="mainCarousel" class="carousel slide w-100" data-bs-interval="false">
+                        <div class="carousel-inner" id="carouselInner"></div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function cargarLogros() {
+            const resp = await fetch('datos.json?v=' + Date.now());
+            const categorias = await resp.json();
+
+            const accordion = document.getElementById('accordionLogros');
+            const carouselInner = document.getElementById('carouselInner');
+            let slideIndex = 0;
+
+            categorias.forEach((cat, catIdx) => {
+                const isFirstCat = catIdx === 0;
+                const thumbsHtml = cat.items.map(item => {
+                    const currentIdx = slideIndex;
+                    const isActive = currentIdx === 0;
+
+                    // Agregar al carrusel
+                    const mediaHtml = item.tipo === 'pdf'
+                        ? `<embed src="${item.archivo}" type="application/pdf" class="d-block w-100" style="height: 70vh;">`
+                        : `<img src="${item.archivo}" class="d-block w-100" alt="${item.titulo}">`;
+
+                    carouselInner.insertAdjacentHTML('beforeend', `
+                        <div class="carousel-item ${isActive ? 'active' : ''}">
+                            ${mediaHtml}
+                        </div>
+                    `);
+
+                    slideIndex++;
+                    return `
+                        <div class="col-6">
+                            <div class="thumb-box ${isActive ? 'active-thumb' : ''}" data-bs-target="#mainCarousel" data-bs-slide-to="${currentIdx}" title="${item.titulo}">
+                                <img src="${item.miniatura}" alt="${item.titulo}">
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                accordion.insertAdjacentHTML('beforeend', `
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button ${isFirstCat ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#coll-${cat.id}">
+                                ${cat.titulo} <span class="badge bg-secondary ms-2">${cat.items.length}</span>
+                            </button>
+                        </h2>
+                        <div id="coll-${cat.id}" class="accordion-collapse collapse ${isFirstCat ? 'show' : ''}" data-bs-parent="#accordionLogros">
+                            <div class="accordion-body">
+                                <div class="row g-2">${thumbsHtml || '<p class="text-muted small">Sin elementos</p>'}</div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            // Sincronizar borde activo
+            const carouselEl = document.getElementById('mainCarousel');
+            carouselEl.addEventListener('slide.bs.carousel', event => {
+                document.querySelectorAll('.thumb-box').forEach(t => t.classList.remove('active-thumb'));
+                const activeThumb = document.querySelector(`[data-bs-slide-to="${event.to}"]`);
+                if (activeThumb) activeThumb.classList.add('active-thumb');
+            });
+        }
+
+        cargarLogros();
+    </script>
+</body>
+</html>

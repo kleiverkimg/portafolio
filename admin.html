@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gestión - Certificados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3><i class="fas fa-cogs me-2 text-primary"></i>Panel de Gestión de Logros</h3>
+            <div>
+                <a href="certificacion.html" class="btn btn-outline-secondary me-2">Volver al Visor</a>
+                <button class="btn btn-success" onclick="descargarJSON()">
+                    <i class="fas fa-download me-1"></i>Descargar datos.json
+                </button>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">Agregar Nuevo Elemento</div>
+            <div class="card-body">
+                <form id="formAgregar" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Categoría</label>
+                        <select id="catSelect" class="form-select"></select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Título</label>
+                        <input type="text" id="tituloInput" class="form-control" placeholder="Ej: Curso Python" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Nombre de archivo (en carpeta)</label>
+                        <input type="text" id="archivoInput" class="form-control" placeholder="Ej: curso_python.pdf" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Miniatura (en miniaturas/)</label>
+                        <input type="text" id="miniInput" class="form-control" placeholder="Ej: curso_python.png">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Agregar a la lista</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="listaCategorias"></div>
+    </div>
+
+    <script>
+        let datos = [];
+
+        async function iniciar() {
+            try {
+                const resp = await fetch('datos.json?v=' + Date.now());
+                datos = await resp.json();
+            } catch (e) {
+                datos = [
+                    { id: "certificados", titulo: "Certificados Académicos", items: [] },
+                    { id: "cintas", titulo: "Cintas y Reconocimientos", items: [] },
+                    { id: "felicitaciones", titulo: "Felicitaciones", items: [] }
+                ];
+            }
+            const select = document.getElementById('catSelect');
+            select.innerHTML = datos.map((c, i) => `<option value="${i}">${c.titulo}</option>`).join('');
+            renderizar();
+        }
+
+        function renderizar() {
+            const cont = document.getElementById('listaCategorias');
+            cont.innerHTML = datos.map((cat, catIdx) => `
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header fw-bold">${cat.titulo} (${cat.items.length})</div>
+                    <ul class="list-group list-group-flush">
+                        ${cat.items.map((item, itemIdx) => `
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>${item.titulo}</strong><br>
+                                    <small class="text-muted">${item.archivo} | Mini: ${item.miniatura}</small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger" onclick="eliminar(${catIdx}, ${itemIdx})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </li>
+                        `).join('') || '<li class="list-group-item text-muted">Vacío</li>'}
+                    </ul>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('formAgregar').addEventListener('submit', e => {
+            e.preventDefault();
+            const catIdx = document.getElementById('catSelect').value;
+            const catId = datos[catIdx].id;
+            const titulo = document.getElementById('tituloInput').value.trim();
+            const archivoNombre = document.getElementById('archivoInput').value.trim();
+            const miniNombre = document.getElementById('miniInput').value.trim();
+            const esPdf = archivoNombre.toLowerCase().endsWith('.pdf');
+
+            datos[catIdx].items.push({
+                titulo,
+                archivo: `${catId}/${archivoNombre}`,
+                miniatura: miniNombre ? `miniaturas/${miniNombre}` : (esPdf ? 'https://via.placeholder.com/150?text=PDF' : `${catId}/${archivoNombre}`),
+                tipo: esPdf ? 'pdf' : 'imagen'
+            });
+            e.target.reset();
+            renderizar();
+        });
+
+        function eliminar(catIdx, itemIdx) {
+            datos[catIdx].items.splice(itemIdx, 1);
+            renderizar();
+        }
+
+        function descargarJSON() {
+            const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'datos.json';
+            a.click();
+        }
+
+        iniciar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "certificados",
+    "titulo": "Certificados Académicos",
+    "items": [
+      {
+        "titulo": "APLICACIONES OFIMÁTICAS BÁSICAS",
+        "archivo": "certificados/APLICACIONES OFIMÁTICAS BÁSICAS.pdf",
+        "miniatura": "miniaturas/APLICACIONES OFIMÁTICAS BÁSICAS.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION 2",
+        "archivo": "certificados/CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION-2.png",
+        "miniatura": "certificados/CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION-2.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION",
+        "archivo": "certificados/CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION.png",
+        "miniatura": "certificados/CONSTRUCCION COLECTIVA DE LA SENCIBILIZACION.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "CONTRAFRANCOTIRADOR URBANO",
+        "archivo": "certificados/CONTRAFRANCOTIRADOR URBANO.png",
+        "miniatura": "miniaturas/CONTRAFRANCOTIRADOR URBANO.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "Cybersecurity Fundamentals",
+        "archivo": "certificados/Cybersecurity Fundamentals.pdf",
+        "miniatura": "miniaturas/Cybersecurity Fundamentals.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Cómo Crear una Tienda Online con WordPress y WooCommerce",
+        "archivo": "certificados/Cómo Crear una Tienda Online con WordPress y WooCommerce.jpg",
+        "miniatura": "miniaturas/Cómo Crear una Tienda Online con WordPress y WooCommerce.jpg",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "INFORMATICA FORENCE 2",
+        "archivo": "certificados/INFORMATICA FORENCE-2.png",
+        "miniatura": "certificados/INFORMATICA FORENCE-2.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "INFORMATICA FORENCE",
+        "archivo": "certificados/INFORMATICA FORENCE.png",
+        "miniatura": "miniaturas/INFORMATICA FORENCE.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "INTRODUCCIÓN AL LENGUAJE DE PROGRAMACIÓN JAVA",
+        "archivo": "certificados/INTRODUCCIÓN AL LENGUAJE DE PROGRAMACIÓN JAVA.pdf",
+        "miniatura": "miniaturas/INTRODUCCIÓN AL LENGUAJE DE PROGRAMACIÓN JAVA.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Introducción al Conocimiento de la Ciberseguridad",
+        "archivo": "certificados/Introducción al Conocimiento de la Ciberseguridad.pdf",
+        "miniatura": "miniaturas/Introducción al Conocimiento de la Ciberseguridad.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Introduction to Cybersecurity",
+        "archivo": "certificados/Introduction to Cybersecurity.pdf",
+        "miniatura": "miniaturas/Introduction to Cybersecurity.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "JavaScript Essentials 1",
+        "archivo": "certificados/JavaScript Essentials 1.pdf",
+        "miniatura": "miniaturas/JavaScript Essentials 1.png",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "MANIPULACION DE ARMAS",
+        "archivo": "certificados/MANIPULACION DE ARMAS.png",
+        "miniatura": "miniaturas/MANIPULACION DE ARMAS.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "MEDICINA TACTICA DE COMBATE",
+        "archivo": "certificados/MEDICINA TACTICA DE COMBATE.png",
+        "miniatura": "miniaturas/MEDICINA TACTICA DE COMBATE.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "Máster en PHP 8, POO, MVC, MySQL, Laravel, CodeIgniter",
+        "archivo": "certificados/Máster en PHP 8, POO, MVC, MySQL, Laravel, CodeIgniter.jpg",
+        "miniatura": "miniaturas/Máster en PHP 8, POO, MVC, MySQL, Laravel, CodeIgniter.jpg",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "ORDEN PUBLICO 2",
+        "archivo": "certificados/ORDEN PUBLICO-2.png",
+        "miniatura": "certificados/ORDEN PUBLICO-2.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "ORDEN PUBLICO",
+        "archivo": "certificados/ORDEN PUBLICO.png",
+        "miniatura": "miniaturas/ORDEN PUBLICO.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "SOPORTE TÉCNICO CANAIMA GNULINUX",
+        "archivo": "certificados/SOPORTE TÉCNICO CANAIMA GNULINUX.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Universidad CSS   Aprende CSS desde Cero hasta Experto!",
+        "archivo": "certificados/Universidad CSS - Aprende CSS desde Cero hasta Experto!.jpg",
+        "miniatura": "miniaturas/Universidad CSS - Aprende CSS desde Cero hasta Experto!.jpg",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "taller online CRIMEN ORGANIZADO Y LA INTERNET PROFUNDA",
+        "archivo": "certificados/taller online-CRIMEN ORGANIZADO Y LA INTERNET PROFUNDA.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      }
+    ]
+  },
+  {
+    "id": "cintas",
+    "titulo": "Cintas y Reconocimientos",
+    "items": [
+      {
+        "titulo": "5 años de servicio en la armada bolivariana",
+        "archivo": "cintas/5 años de servicio en la armada bolivariana.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "ACTO DISTINGUIDO EN TIEMPO DE PAZ",
+        "archivo": "cintas/ACTO DISTINGUIDO EN TIEMPO DE PAZ.png",
+        "miniatura": "miniaturas/ACTO DISTINGUIDO EN TIEMPO DE PAZ.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "CONDECORACION CN FELIPE SANTIAGO ESTEVES",
+        "archivo": "cintas/CONDECORACION CN FELIPE SANTIAGO ESTEVES.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "EFICIENCIA",
+        "archivo": "cintas/EFICIENCIA.png",
+        "miniatura": "miniaturas/EFICIENCIA.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "EXCELENTE CONDUCTA",
+        "archivo": "cintas/EXCELENTE CONDUCTA.png",
+        "miniatura": "miniaturas/EXCELENTE CONDUCTA.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "HONOR AL MERITO EMCG 2019",
+        "archivo": "cintas/HONOR AL MERITO EMCG 2019.png",
+        "miniatura": "miniaturas/HONOR AL MERITO EMCG 2019.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "HONOR AL MERITO EMCG 2021",
+        "archivo": "cintas/HONOR AL MERITO EMCG 2021.png",
+        "miniatura": "miniaturas/HONOR AL MERITO EMCG 2021.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "HORNOR AL MERITO JEMAB 2021",
+        "archivo": "cintas/HORNOR AL MERITO JEMAB 2021.png",
+        "miniatura": "miniaturas/HORNOR AL MERITO JEMAB 2021.png",
+        "tipo": "imagen"
+      },
+      {
+        "titulo": "SERVICIO 3RA CLASE 2020",
+        "archivo": "cintas/SERVICIO 3RA CLASE 2020.png",
+        "miniatura": "miniaturas/SERVICIO 3RA CLASE 2020.png",
+        "tipo": "imagen"
+      }
+    ]
+  },
+  {
+    "id": "felicitaciones",
+    "titulo": "Felicitaciones",
+    "items": [
+      {
+        "titulo": "Cuartel General AB   07DIC20",
+        "archivo": "felicitaciones/Cuartel General AB - 07DIC20.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Cuartel General AB   22MAR21",
+        "archivo": "felicitaciones/Cuartel General AB - 22MAR21.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Cuartel General AB   26JUL14",
+        "archivo": "felicitaciones/Cuartel General AB - 26JUL14.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Cuartel General AB   27DIC20",
+        "archivo": "felicitaciones/Cuartel General AB - 27DIC20.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Director Naval de Régimen Especial de Seguridad   21ENE19",
+        "archivo": "felicitaciones/Director Naval de Régimen Especial de Seguridad - 21ENE19.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "Director Naval de Tecnología   19JUL22",
+        "archivo": "felicitaciones/Director Naval de Tecnología - 19JUL22.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      },
+      {
+        "titulo": "SECOMGEAB   17SEP20",
+        "archivo": "felicitaciones/SECOMGEAB - 17SEP20.pdf",
+        "miniatura": "https://via.placeholder.com/150?text=PDF",
+        "tipo": "pdf"
+      }
+    ]
+  }
+]
